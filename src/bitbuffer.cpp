@@ -364,10 +364,11 @@ void CBitBuffer::writeIntern(uint8_t toWrite, uint32_t nnofBits) {
 
   // create mask
   uint16_t mask;
-  mask = static_cast<uint16_t>(0xFFu >>
-                               (8 - nnofBits));  // set the specified number of bits to one in mask
-  mask = static_cast<uint16_t>(mask << shiftvalue);  // shift to start for writing bits
-  mask = ~mask;
+  // set the specified number of bits to one in mask
+  mask = static_cast<uint16_t>(0xFFu >> (8 - nnofBits));
+  // shift to start for writing bits
+  mask = static_cast<uint16_t>(mask << shiftvalue);
+  mask = static_cast<uint16_t>(~mask);
 
   uint16_t shiftBuffer =
       static_cast<uint16_t>(uint32_t{toWrite & (0xFFu >> (8 - nnofBits))} << shiftvalue);
@@ -381,7 +382,7 @@ void CBitBuffer::writeIntern(uint8_t toWrite, uint32_t nnofBits) {
   m_localWriteBits += nnofBits;
 
   // write second value if needed:
-  if (~mask & 0xFFu) {
+  if (static_cast<uint16_t>(~mask) & 0xFFu) {
     m_buffer[m_writeIterBytes + 1] =
         static_cast<uint8_t>(m_buffer[m_writeIterBytes + 1] & (mask & 0xFFu));
     m_buffer[m_writeIterBytes + 1] =
