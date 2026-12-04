@@ -127,7 +127,8 @@ Contributions may be done through a pull request to the upstream repository.
 
 - Create a fork based on the latest master branch.
 - Apply changes to the fork.
-- Add the author names to [AUTHORS.md](./AUTHORS.md).
+- You may add the author names to [AUTHORS.md](./AUTHORS.md) if the changes are significant.
+- Accept the CLA.
 - Create a pull request to the upstream repository. The request must contain a detailed description of its purpose.
 
 ## Links
